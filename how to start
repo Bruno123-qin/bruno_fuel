@@ -1,0 +1,33 @@
+
+终端1
+killall -9 gzclient
+killall -9 gzserver 
+roslaunch px4 indoor1.launch
+
+终端2
+cd ~/XTDrone/sensing/pose_ground_truth
+python3 get_local_pose.py iris 1
+
+终端3
+cd ~/fuel_zhihu/fuel_zhihu/scripts
+python3 ego_transfer.py iris 0
+
+终端4
+cd ~/fuel_zhihu
+source devel/setup.bash
+roslaunch px4ctrl singl_run.launch
+
+终端5
+cd ~/fuel_zhihu
+source devel/setup.bash
+roslaunch exploration_manager rviz.launch
+
+终端6
+cd ~/fuel_zhihu
+source devel/setup.bash
+roslaunch exploration_manager exploration.launch
+
+
+修改地图：
+gazebo /home/bruno/XTDrone/sitl_config/worlds/indoor2.world
+具体要看终端1打开的launch中的地图是哪个 找到其文件地址用gazebo打开 做出修改后save world并覆盖原地图文件即可
